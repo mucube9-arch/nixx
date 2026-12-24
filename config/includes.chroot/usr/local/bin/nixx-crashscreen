@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+import sys, gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, Gdk
+
+name, sig, pid = (sys.argv[1:] + ["unknown", "UNKNOWN", "?"])[:3]
+css = Gtk.CssProvider()
+css.load_from_data(b"""
+window { background: #17142b; }
+label { color: #f4f1ff; font-family: Cantarell; font-size: 18px; }
+.face { color: #ff7a45; font-family: monospace; font-size: 96px; }
+.title { font-size: 34px; font-weight: bold; }
+.code { color: #4fd6be; font-family: monospace; }
+button { padding: 10px 28px; }
+""")
+Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), css, 800)
+w = Gtk.Window(title="Nixx crash")
+box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18,
+              halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
+for text, cls in (("x_x", "face"), (f"{name} crashed", "title"),
+                  ("Nixx is still running. Any unsaved work in that app may be lost.", None),
+                  (f"STOP: {sig}   process {pid}\nDetails: coredumpctl info {pid}", "code")):
+    label = Gtk.Label(label=text, justify=Gtk.Justification.CENTER, selectable=False)
+    if cls:
+        label.get_style_context().add_class(cls)
+    box.add(label)
+button = Gtk.Button(label="Back to desktop", halign=Gtk.Align.CENTER)
+button.connect("clicked", Gtk.main_quit)
+box.add(button)
+w.add(box)
+w.connect("destroy", Gtk.main_quit)
+w.connect("key-press-event", lambda _, e: Gtk.main_quit() if e.keyval == Gdk.KEY_Escape else None)
+w.fullscreen()
+w.show_all()
+Gtk.main()

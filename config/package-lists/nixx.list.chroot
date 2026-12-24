@@ -1,0 +1,17 @@
+live-boot live-config live-config-systemd
+xserver-xorg xinit x11-xserver-utils lightdm lightdm-gtk-greeter
+xfce4 xfce4-terminal xfce4-whiskermenu-plugin xfce4-pulseaudio-plugin xfce4-power-manager-plugins
+xfce4-notifyd xfce4-screenshooter thunar-archive-plugin gvfs-backends mate-polkit
+arc-theme papirus-icon-theme fonts-cantarell fonts-jetbrains-mono fonts-noto-color-emoji librsvg2-bin
+network-manager network-manager-gnome wpasupplicant wireless-regdb
+firmware-iwlwifi firmware-realtek firmware-atheros firmware-brcm80211 firmware-mediatek firmware-libertas
+firmware-misc-nonfree firmware-amd-graphics firmware-intel-graphics firmware-nvidia-graphics firmware-sof-signed
+intel-microcode amd64-microcode
+pipewire-audio pavucontrol blueman
+firefox-esr mousepad ristretto vlc gnome-calculator xarchiver
+flatpak gnome-software gnome-software-plugin-flatpak
+gnome-mines gnome-2048 aisleriot supertux
+calamares calamares-settings-debian cryptsetup
+plymouth plymouth-themes systemd-coredump
+python3-gi gir1.2-gtk-3.0 libnotify-bin fastfetch curl git nano htop sudo
+spice-vdagent open-vm-tools-desktop

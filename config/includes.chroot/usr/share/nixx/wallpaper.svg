@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120f24"/><stop offset="1" stop-color="#3b2354"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ff4f81"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#s)"/>
+<circle cx="1430" cy="640" r="210" fill="url(#a)"/>
+<path d="M0 760Q480 610 960 760T1920 720V1080H0Z" fill="#2a1b47"/>
+<path d="M0 870Q520 740 1060 890T1920 850V1080H0Z" fill="#1d1535"/>
+<path d="M0 980Q600 880 1200 990T1920 960V1080H0Z" fill="#120f24"/>
+<rect x="150" y="190" width="34" height="56" rx="6" fill="#4fd6be"/>
+<text x="205" y="236" font-family="JetBrains Mono, monospace" font-size="54" fill="#f4f1ff">nixx</text>
+</svg>

@@ -1,0 +1,3 @@
+.xfce4-panel { background-color: #17142b; color: #f4f1ff; }
+.xfce4-panel button:hover { background-color: #3b2354; }
+.xfce4-panel button:checked { box-shadow: inset 0 -3px #ff7a45; }

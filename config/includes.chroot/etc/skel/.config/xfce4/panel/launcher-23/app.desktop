@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Apps
+Exec=gnome-software
+Icon=system-software-install

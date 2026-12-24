@@ -1,0 +1,21 @@
+name: Build Nixx
+on:
+  push:
+    branches: [main]
+    paths: [build.sh, "config/**", ".github/workflows/build.yml"]
+  workflow_dispatch:
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ISO
+        run: |
+          docker run --privileged --rm -v "$PWD:/src" debian:trixie bash -c '
+            apt-get update && apt-get install -y live-build ca-certificates &&
+            cp -a /src /build && cd /build && bash build.sh && cp nixx.iso /src/'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nixx-iso
+          path: nixx.iso
+          compression-level: 0

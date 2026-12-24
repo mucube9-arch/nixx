@@ -1,0 +1,10 @@
+#!/bin/sh
+# Once per login: set the wallpaper on every screen.
+sleep 3
+for o in $(xrandr | awk '/ connected/{print $1}'); do
+  for ws in 0 1 2 3; do
+    p=/backdrop/screen0/monitor$o/workspace$ws
+    xfconf-query -c xfce4-desktop -p $p/last-image -n -t string -s /usr/share/nixx/wallpaper.png
+    xfconf-query -c xfce4-desktop -p $p/image-style -n -t int -s 5
+  done
+done

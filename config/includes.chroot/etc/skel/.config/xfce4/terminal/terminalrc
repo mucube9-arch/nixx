@@ -1,0 +1,8 @@
+[Configuration]
+FontName=JetBrains Mono 11
+ColorBackground=#17142b
+ColorForeground=#f4f1ff
+ColorCursor=#4fd6be
+ColorCursorUseDefault=FALSE
+ColorPalette=#17142b;#ff5c7a;#4fd6be;#ffb454;#7aa2ff;#c792ea;#5ad4e6;#d8d4ee;#5b557c;#ff7a90;#7ee8d3;#ffc87a;#9dbbff;#dcb0f5;#8ae4f0;#ffffff
+MiscMenubarDefault=FALSE

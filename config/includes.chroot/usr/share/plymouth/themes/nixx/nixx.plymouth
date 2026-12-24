@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Nixx
+Description=Nixx boot screen
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/nixx
+ScriptFile=/usr/share/plymouth/themes/nixx/nixx.script

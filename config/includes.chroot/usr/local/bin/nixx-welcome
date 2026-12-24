@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+import os, shutil, subprocess, gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk
+
+items = [("Connect to Wi-Fi", "network-wireless", ["nm-connection-editor"]),
+         ("Open Terminal", "utilities-terminal", ["xfce4-terminal"]),
+         ("Browse the web", "firefox-esr", ["firefox-esr"]),
+         ("Get more apps", "system-software-install", ["gnome-software"]),
+         ("Play Mines", "gnome-mines", ["gnome-mines"])]
+if os.path.isdir("/run/live") and shutil.which("install-debian"):
+    items.append(("Install Nixx", "system-software-install", ["install-debian"]))
+
+def run(_, cmd):
+    if cmd[0] == "nm-connection-editor":
+        cmd = ["xfce4-terminal", "--title=Wi-Fi", "--hold", "-x", "nixx", "wifi"]
+    subprocess.Popen(cmd)
+
+w = Gtk.Window(title="Welcome to Nixx", default_width=380, border_width=24)
+w.set_position(Gtk.WindowPosition.CENTER)
+box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+box.add(Gtk.Image.new_from_file("/usr/share/nixx/logo-96.png"))
+box.add(Gtk.Label(label="Welcome to Nixx\nWi-Fi is also the icon at the top right.",
+                  justify=Gtk.Justification.CENTER))
+for text, icon, cmd in items:
+    b = Gtk.Button(label=text, always_show_image=True)
+    b.set_image(Gtk.Image.new_from_icon_name(icon, Gtk.IconSize.BUTTON))
+    b.connect("clicked", run, cmd)
+    box.add(b)
+w.add(box)
+w.connect("destroy", Gtk.main_quit)
+w.show_all()
+Gtk.main()

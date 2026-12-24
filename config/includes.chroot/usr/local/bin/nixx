@@ -1,0 +1,40 @@
+#!/bin/bash
+# The Nixx command: the friendly front door to the terminal.
+o=$'\e[38;5;209m'; m=$'\e[38;5;79m'; r=$'\e[0m'
+case "${1:-help}" in
+  wifi)
+    nmcli radio wifi on
+    nmcli device wifi list --rescan yes || exit 1
+    read -rp "Network name (blank to cancel): " ssid
+    [ -n "$ssid" ] && nmcli --ask device wifi connect "$ssid" ;;
+  install) shift; sudo apt update && sudo apt install "$@" ;;
+  remove)  shift; sudo apt remove "$@" ;;
+  search)  shift; apt search "$@" ;;
+  update)  sudo apt update && sudo apt full-upgrade && flatpak update ;;
+  info)    fastfetch ;;
+  play)    exec nixx-snake ;;
+  crash)
+    case "$2" in
+      app) echo "Crashing a test program..."; sleep 30 & sleep 0.3; kill -SEGV $! ;;
+      panic)
+        echo "${o}This REALLY crashes the whole computer. Unsaved work is lost.${r}"
+        read -rp "Type PANIC to continue: " a
+        [ "$a" = PANIC ] && sync && echo c | sudo tee /proc/sysrq-trigger >/dev/null ;;
+      *) echo "Usage: nixx crash app | nixx crash panic" ;;
+    esac ;;
+  *)
+    cat <<HELP
+${o}nixx${r} commands
+  ${m}nixx wifi${r}            connect to Wi-Fi
+  ${m}nixx install NAME${r}    install an app
+  ${m}nixx remove NAME${r}     remove an app
+  ${m}nixx search WORD${r}     find apps
+  ${m}nixx update${r}          update everything
+  ${m}nixx info${r}            about this computer
+  ${m}nixx play${r}            terminal snake
+  ${m}nixx crash app${r}       test the app crash screen
+  ${m}nixx crash panic${r}     test the kernel panic screen
+Keys: Super+Enter terminal, F12 drop-down terminal
+HELP
+  ;;
+esac

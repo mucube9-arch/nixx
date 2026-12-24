@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nixx Snake
+Exec=nixx-snake
+Icon=nixx
+Terminal=true
+Categories=Game;

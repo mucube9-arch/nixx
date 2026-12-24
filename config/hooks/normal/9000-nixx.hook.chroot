@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+N=/usr/share/nixx
+rsvg-convert -w 96 $N/logo.svg -o $N/logo-96.png
+rsvg-convert -w 180 $N/logo.svg -o /usr/share/plymouth/themes/nixx/logo.png
+rsvg-convert $N/wallpaper.svg -o $N/wallpaper.png
+install -Dm644 $N/logo.svg /usr/share/icons/hicolor/scalable/apps/nixx.svg
+gtk-update-icon-cache -f /usr/share/icons/hicolor || true
+
+# Identity (ID stays "debian" so software and updates keep working)
+dpkg-divert --add --rename --divert /usr/lib/os-release.debian /usr/lib/os-release
+sed -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Nixx 1.0"/' -e 's/^NAME=.*/NAME="Nixx"/' /usr/lib/os-release.debian > /usr/lib/os-release
+echo 'Nixx 1.0 \n \l' > /etc/issue
+
+plymouth-set-default-theme nixx
+update-initramfs -u
+
+# Installer branding
+B=/etc/calamares/branding
+if [ -d $B/debian ]; then
+  cp -r $B/debian $B/nixx
+  sed -i -e 's/^componentName:.*/componentName: nixx/' \
+    -e 's/\(productName\|shortProductName\):.*/\1: Nixx/' \
+    -e 's/\(versionedName\|shortVersionedName\|bootloaderEntryName\):.*/\1: Nixx/' \
+    -e 's/\(productLogo\|productIcon\|productWelcome\):.*/\1: "logo.png"/' $B/nixx/branding.desc
+  rsvg-convert -w 256 $N/logo.svg -o $B/nixx/logo.png
+  sed -i 's/^branding:.*/branding: nixx/' /etc/calamares/settings.conf
+fi
+for f in /usr/share/applications/*install-debian*.desktop /usr/share/applications/calamares*.desktop; do
+  [ -f "$f" ] && sed -i -e '/^Name\[/d' -e 's/^Name=.*/Name=Install Nixx/' "$f"
+done
+
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
